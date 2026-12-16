@@ -24,16 +24,29 @@
 
 ## Claude Code и вкладка Code в приложении Claude
 
+Установка, шаг 2:
+
 ```
 claude plugin install ai-integrator --marketplace dimakaig/ai-integrator
-claude mcp login plugin:ai-integrator:suvvy
 ```
 
-Первая команда — шаг 2, вторая — шаг 4. После входа попроси набрать `/reload-plugins` и написать «Запусти ИИ-интегратора». Такой команды нет — открыть новую сессию и написать то же.
+Вход, шаг 4. Команде входа нужно настоящее окно терминала: запущенная из инструмента Bash или PowerShell напрямую, она отвечает `this isn't an interactive terminal`. Поэтому открывай отдельное окно.
 
-- Команды `claude` нет: возьми путь из переменной `CLAUDE_CODE_EXECPATH`. Bash: `"$CLAUDE_CODE_EXECPATH" plugin …`, PowerShell: `& $env:CLAUDE_CODE_EXECPATH plugin …`.
+Windows, через PowerShell (время ожидания поставь 5 минут; само окно закроется после входа):
+
+```powershell
+$c = (Get-Command claude -ErrorAction SilentlyContinue).Source; if (-not $c) { $c = (Get-Process claude | Where-Object { $_.Path -like '*claude-code*' } | Select-Object -First 1).Path }; $p = Start-Process $c -ArgumentList 'mcp','login','plugin:ai-integrator:suvvy' -PassThru; $null = $p.Handle; $p.WaitForExit(280000); $p.ExitCode
+```
+
+macOS: `osascript -e 'tell application "Terminal" to do script "claude mcp login plugin:ai-integrator:suvvy"'`. Linux: открой ту же команду в окне терминала.
+
+Уже `Connected` — вход повторно не запускай: он сбрасывает действующий доступ.
+
+Проверь: `claude mcp list` показывает `plugin:ai-integrator:suvvy … Connected`. Затем попроси набрать `/reload-plugins` и написать «Запусти ИИ-интегратора». Такой команды нет — открыть новую сессию и написать то же.
+
+- Команды `claude` нет (так бывает в приложении): в Bash вызывай `"$CLAUDE_CODE_EXECPATH"`. В PowerShell этой переменной может не быть, путь найдёт первая половина строки выше, дальше `& $c plugin …`.
 - Флаг `--marketplace` не поддерживается: `claude plugin marketplace add dimakaig/ai-integrator`, затем `claude plugin install ai-integrator@ai-integrator`.
-- Вход командой не сработал: после перезагрузки `/mcp` → `plugin:ai-integrator:suvvy` → Authenticate.
+- Окно не открылось или вход не прошёл: после перезагрузки `/mcp` → `plugin:ai-integrator:suvvy` → Authenticate.
 
 ## Codex
 

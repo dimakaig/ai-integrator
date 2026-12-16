@@ -1,6 +1,6 @@
 # Подключение Савви
 
-Сначала проверь: вызови `get_info_about_self_user`. Работает — ничего не подключай, переходи к `onboarding.md`.
+Сначала проверь: вызови `get_info_about_self_user`. Инструментов не видно — сервер мог ещё не подключиться: подожди и поищи их поиском инструментов, если он есть в программе. Савви подключён дважды (плагин и коннектор) — работай через плагин и не смешивай: аккаунты могут быть разными. Работает — ничего не подключай, переходи к `onboarding.md`.
 
 От человека нужны 2 действия: войти в Савви и нажать «Разрешить». Страницы и команды открывай сам. Токен копировать не нужно.
 
@@ -19,7 +19,7 @@ https://app.suvvy.ai/?utm_source=github&utm_medium=skill&utm_campaign=ai-integra
 
 | Программа | Вход |
 |---|---|
-| Claude Code, вкладка Code | `claude mcp login plugin:ai-integrator:suvvy`; не сработало — человек набирает `/mcp` → `plugin:ai-integrator:suvvy` → Authenticate |
+| Claude Code, вкладка Code | `claude mcp login plugin:ai-integrator:suvvy` в отдельном окне терминала (из инструмента напрямую не работает, готовая команда — в [AGENTS.md](https://github.com/dimakaig/ai-integrator/blob/main/AGENTS.md)); не сработало — человек набирает `/mcp` → `plugin:ai-integrator:suvvy` → Authenticate |
 | Codex | `codex mcp login suvvy` |
 | OpenCode | `opencode mcp auth suvvy` |
 | Gemini CLI | `/mcp auth suvvy` |
