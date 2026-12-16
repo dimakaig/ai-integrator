@@ -1,0 +1,12 @@
+{
+  "name": "ai-integrator",
+  "description": "ИИ-интегратор: создание, проверка и аудит ИИ-агентов на платформе Савви",
+  "owner": { "name": "dimakaig" },
+  "plugins": [
+    {
+      "name": "ai-integrator",
+      "source": "./plugins/ai-integrator",
+      "description": "Проводит от идеи до проверенного ИИ-агента: интервью, план, сборка, тесты, аудит, отчёты"
+    }
+  ]
+}

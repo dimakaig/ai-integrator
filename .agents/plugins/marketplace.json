@@ -1,0 +1,12 @@
+{
+  "name": "ai-integrator",
+  "interface": { "displayName": "ИИ-интегратор" },
+  "plugins": [
+    {
+      "name": "ai-integrator",
+      "source": { "source": "local", "path": "./plugins/ai-integrator" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
