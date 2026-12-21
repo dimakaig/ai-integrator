@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Показать своего агента или задать вопрос
+    url: https://github.com/dimakaig/ai-integrator/discussions
+    about: Истории, вопросы и идеи — в обсуждениях

@@ -1,0 +1,28 @@
+name: Новая ниша
+description: Предложить сценарий агента для вашего бизнеса
+title: "Ниша: "
+labels: ["ниша", "good first issue"]
+body:
+  - type: input
+    id: niche
+    attributes:
+      label: Какой бизнес
+      placeholder: ветклиника, фитнес-клуб, доставка цветов
+    validations:
+      required: true
+  - type: input
+    id: goal
+    attributes:
+      label: Главная цель агента
+      placeholder: запись на приём, заявка, звонок менеджера
+    validations:
+      required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: Что чаще всего спрашивают клиенты
+  - type: textarea
+    id: risks
+    attributes:
+      label: Где агент может ошибиться
+      description: Эти ситуации станут проверками. Без имён и телефонов клиентов.

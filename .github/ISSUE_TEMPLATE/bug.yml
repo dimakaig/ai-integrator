@@ -1,0 +1,26 @@
+name: Ошибка
+description: Что-то пошло не так при установке или сборке агента
+title: "Ошибка: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: Программа
+      options: [Claude Code, Codex, OpenCode, Cursor, Gemini CLI, Другая]
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: На каком шаге
+      placeholder: установка, вход в Савви, план, сборка, проверки, подключение канала
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло
+      description: Что вы написали и что ответила программа. Не вставляйте переписки с клиентами, ключи и пароли.
+    validations:
+      required: true
