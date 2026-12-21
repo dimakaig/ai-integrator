@@ -67,3 +67,7 @@ The plugin is free. You pay for the agent's replies and test runs (from your Suv
 ## Language
 
 The skill is written in Russian and its niche presets target the Russian-speaking market. Using it in other languages has not been tested yet.
+
+## License
+
+[MIT](LICENSE)
